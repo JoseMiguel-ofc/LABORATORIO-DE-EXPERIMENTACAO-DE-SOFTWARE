@@ -6,6 +6,8 @@ Steam, medidas de fora, com coleta automática de hora em hora pelo GitHub Actio
 **Pergunta:** a latência e a disponibilidade dos serviços públicos da Steam variam
 conforme o número de usuários online e a janela de manutenção semanal?
 
+**Dashboard publicado:** <https://lab05-steam.streamlit.app/>
+
 ## Estrutura
 
 | Caminho | Conteúdo | Responsável |
@@ -324,6 +326,8 @@ resultado, inclusive o que não dá para afirmar, está em
 [docs/impacto.md](docs/impacto.md).
 
 ### Dashboard
+
+Publicado em <https://lab05-steam.streamlit.app/>. Para rodar localmente:
 
 ```bash
 .venv/bin/python -m streamlit run dashboard/app.py

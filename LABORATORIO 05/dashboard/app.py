@@ -26,13 +26,15 @@ DIAS = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
 NOMES_PERIODO = {"pico": "Pico (14h-22h UTC)", "fora_do_pico": "Fora do pico"}
 REPOSITORIO = ("https://github.com/JoseMiguel-ofc/LABORATORIO-DE-EXPERIMENTACAO-DE-SOFTWARE"
                "/tree/main/LABORATORIO%2005")
+DASHBOARD = "https://lab05-steam.streamlit.app/"
 ALFA = 0.05
 
 st.set_page_config(page_title="Lab05: Steam", layout="wide")
 st.title("Latência e disponibilidade da Steam")
 st.markdown("Medição externa, de hora em hora, a partir do GitHub Actions (EUA). "
             "*A latência e a disponibilidade dos serviços públicos da Steam variam conforme "
-            f"o número de usuários online e a janela de manutenção semanal?* · [Repositório]({REPOSITORIO})")
+            f"o número de usuários online e a janela de manutenção semanal?* · "
+            f"[Dashboard publicado]({DASHBOARD}) · [Repositório]({REPOSITORIO})")
 
 
 @st.cache_data(ttl=600)
