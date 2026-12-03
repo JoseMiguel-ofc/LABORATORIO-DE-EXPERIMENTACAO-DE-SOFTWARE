@@ -1,1 +1,3 @@
 data_consulta,inicio_utc,fim_utc,servico,pico_relatos,problema_mais_citado,observacao,fonte
+2026-12-03,,,nenhum,,,"Consulta cobrindo o período da coleta (19/11 a 02/12/2026): a página não mostra problemas atuais nem picos de relatos no período.",https://downdetector.com.br/fora-do-ar/steam/
+2026-12-03,2026-11-24,,steam,,Atualização de terça-feira,"Único registro do período: relato de nove dias antes da consulta (terça, 24/11) sobre a atualização/manutenção de terça-feira. O horário e o número de relatos não aparecem. A coleta não mediu a janela candidata desse dia (rodadas às 17:53 e 02:33 UTC, antes da correção do agendamento).",https://downdetector.com.br/fora-do-ar/steam/

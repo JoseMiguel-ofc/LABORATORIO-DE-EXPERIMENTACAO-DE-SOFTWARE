@@ -49,6 +49,14 @@ endpoints). A janela candidata de manutenção teve 3 horas medidas, todas com
 sucesso, então H3 não mostra efeito (Fisher p = 1). Isso não prova que não há
 falhas na manutenção: 3 horas é muito pouco.
 
+**Downdetector.** A consulta manual de 03/12 (`dados/downdetector_manual.csv`)
+não mostrou picos de relatos no período. O único registro foi um relato sobre a
+atualização de terça, 24/11, justamente uma janela que a coleta não mediu (ainda
+antes da correção do agendamento). A janela de 01/12 foi medida inteira, sem
+falhas, e o Downdetector também não registra nada nesse dia. As duas fontes
+concordam: não houve incidente visível no período. Não dá para saber se a
+atualização de 24/11 afetou a Web API ou a loja.
+
 ## O que dá para afirmar
 
 - No período medido, **vistos de um data center nos EUA**, os serviços públicos
