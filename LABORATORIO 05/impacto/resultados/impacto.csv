@@ -1,0 +1,7 @@
+endpoint,n_pico,n_fora,dias,mediana_pico_ms,mediana_fora_ms,delta_ms,ic95_baixo_ms,ic95_alto_ms,reamostras_validas,ic_inclui_zero,segundos_por_usuario_central,horas_dia_baixo,horas_dia_central,horas_dia_alto,horas_dia_min,horas_dia_max
+GetServerInfo,38,76,14,237.65,171.4,66.25,16.7,127.1,5000,False,1.325,3084.263,12337.05,61685.251,777.467,118342.572
+GetNumberOfCurrentPlayers_730,38,76,14,133.6,86.5,47.1,1.549,79.4,5000,False,0.942,2192.736,8770.944,43854.722,72.102,73929.191
+GetNumberOfCurrentPlayers_570,38,76,14,124.25,82.45,41.8,-8.4,91.1,5000,True,0.836,1945.995,7783.98,38919.902,0.0,84823.039
+GetNumberOfCurrentPlayers_578080,38,76,14,117.8,93.15,24.65,-5.354,63.4,5000,True,0.493,1147.578,4590.314,22951.569,0.0,59031.621
+PaginaLoja,38,76,14,295.65,245.5,50.15,17.597,81.901,5000,False,1.003,2334.729,9338.914,46694.571,819.25,76258.1
+appdetails,38,76,14,184.9,146.8,38.1,19.897,48.4,5000,False,0.762,1773.742,7094.968,35474.839,926.326,45065.149

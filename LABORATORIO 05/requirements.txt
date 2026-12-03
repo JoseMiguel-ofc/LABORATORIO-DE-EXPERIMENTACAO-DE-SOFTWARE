@@ -1,4 +1,4 @@
-# Lab05 Sprint 1: coleta e análise piloto / planejamento.
+# Lab05: coleta, análise, validação, impacto e dashboard.
 requests>=2.31
 pytest>=8.0
 numpy>=1.26
@@ -8,3 +8,5 @@ matplotlib>=3.8
 nbformat>=5.10
 nbclient>=0.10
 ipykernel>=6.29
+streamlit>=1.50
+plotly>=5.24

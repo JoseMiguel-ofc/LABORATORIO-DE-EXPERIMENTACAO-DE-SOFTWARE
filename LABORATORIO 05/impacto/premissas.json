@@ -1,0 +1,34 @@
+{
+  "_comentario": "Premissas da estimativa de impacto. Cada valor tem origem e fonte; o que não tem número público é suposição e entra com faixa (baixo, central, alto).",
+  "usuarios_no_pico": {
+    "simbolo": "N",
+    "descricao": "Usuários online simultâneos nas horas de pico (14h-22h UTC)",
+    "origem": "medido",
+    "como": "mediana de usuarios_online nas horas de pico do dataset, uma observação por hora",
+    "fonte": "https://www.valvesoftware.com/en/about/stats (campo users_online), consultado de hora em hora pelo coletor",
+    "referencia_publica": {
+      "valor": 38143246,
+      "descricao": "Indicador Peak Online da página oficial Steam Charts (o mesmo número usado nos critérios da proposta)",
+      "fonte": "https://store.steampowered.com/charts/",
+      "acesso": "2026-11-19"
+    }
+  },
+  "requisicoes_por_sessao": {
+    "simbolo": "R",
+    "descricao": "Requisições a serviços equivalentes aos medidos (Web API e loja), por sessão de um usuário no pico",
+    "origem": "suposicao",
+    "fonte": "Suposição dos autores: não há número público. Baixo = abrir o cliente e uma página da loja; alto = navegação ativa na loja e na comunidade.",
+    "baixo": 5,
+    "central": 20,
+    "alto": 50
+  },
+  "sessoes_por_usuario_no_pico": {
+    "simbolo": "S",
+    "descricao": "Sessões por usuário dentro da janela de pico de um dia",
+    "origem": "suposicao",
+    "fonte": "Suposição dos autores: cada usuário online no pico conta como uma sessão; o cenário alto admite que ele volte uma vez.",
+    "baixo": 1,
+    "central": 1,
+    "alto": 2
+  }
+}

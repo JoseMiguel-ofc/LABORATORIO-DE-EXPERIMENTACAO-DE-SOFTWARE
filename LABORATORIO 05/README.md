@@ -19,6 +19,9 @@ conforme o número de usuários online e a janela de manutenção semanal?
 | `dados/downdetector_manual.csv` | Incidentes consultados manualmente no Downdetector | B |
 | `scripts/validar_dados.py` | Faltantes, duplicatas, execuções puladas, outliers e cobertura | B |
 | `resultados/validacao/` | Relatório de validação e cobertura por horário | B |
+| `impacto/estimativa_impacto.py` e `impacto/premissas.json` | Δ no pico × usuários × requisições = horas de espera, com premissas e fontes | B |
+| `impacto/resultados/` | Tabela, texto e metadados da estimativa de impacto | B |
+| `dashboard/app.py` | Dashboard Streamlit (séries, filtros, testes, impacto) | B |
 | `analise/piloto.ipynb` | Notebook executável de descrição das primeiras 24–48 horas | A |
 | `analise/piloto.py` | Leitura do CSV, tabelas e gráficos do piloto | A |
 | `analise/poder.py` | Planejamento prospectivo de H1 por Monte Carlo | A |
@@ -296,4 +299,47 @@ da execução.
 
 ```bash
 .venv/bin/python -m pytest -q tests/test_coletar.py tests/test_laco.py tests/test_validar_dados.py
+```
+
+## Sprint 3 — Pessoa B
+
+### Estimativa de impacto
+
+```bash
+.venv/bin/python -m impacto.estimativa_impacto --fim 2026-12-03T00:00:00Z
+```
+
+Calcula, por endpoint, Δ = latência mediana no pico − fora do pico (só sucessos,
+uma observação por endpoint e hora, com `preparar_dados` da análise) e converte
+em horas de espera somadas por dia: Δ × N × R × S / 3.600.000. N é a mediana de
+usuários online no pico, medida pelo coletor. R (requisições por sessão) e S
+(sessões no pico) são suposições, com faixa baixo/central/alto em
+`impacto/premissas.json`. O IC de 95% do Δ é um bootstrap que sorteia **dias
+inteiros**, para respeitar a dependência entre horas do mesmo dia. Gera
+`impacto/resultados/impacto.csv`, `impacto.md` e `metadados.json`. A leitura do
+resultado, inclusive o que não dá para afirmar, está em
+[docs/impacto.md](docs/impacto.md).
+
+### Dashboard
+
+```bash
+.venv/bin/python -m streamlit run dashboard/app.py
+```
+
+Séries temporais de latência e de usuários, disponibilidade por endpoint,
+latência por hora do dia e por dia da semana, boxplot pico × fora, dispersão
+latência × usuários, resultados de H1–H3 e impacto. Os filtros de endpoint,
+datas e período recalculam tudo; os testes usam as funções de `analise/analise.py`
+(o filtro de período não se aplica a eles). Para publicar no Streamlit Cloud,
+use `streamlit_app_lab05.py` na raiz do repositório.
+
+### Apresentação
+
+Roteiro de slides e perguntas prováveis em
+[docs/apresentacao_rascunho.md](docs/apresentacao_rascunho.md).
+
+### Testes
+
+```bash
+.venv/bin/python -m pytest -q tests/test_impacto_dashboard.py
 ```
