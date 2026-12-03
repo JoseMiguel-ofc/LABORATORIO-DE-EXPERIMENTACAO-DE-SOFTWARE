@@ -22,6 +22,8 @@ jobs:
         working-directory: 'LABORATORIO 05'
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Permite conferir a proveniência da tag dados-v1.0.
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -33,3 +35,5 @@ jobs:
       - run: python -m analise.executar_notebook
       - name: Executar análise exploratória da Sprint 2
         run: python -m analise.analise
+      - name: Conferir geração da Sprint 3
+        run: python -m analise.gerar_tabelas --n-resamples 200 --saida "$RUNNER_TEMP/lab05-sprint3"

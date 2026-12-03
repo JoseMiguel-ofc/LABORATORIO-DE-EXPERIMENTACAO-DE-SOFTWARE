@@ -1,0 +1,210 @@
+{
+  "entrada": "/Users/eddiechristian/Desktop/LABORATORIO-DE-EXPERIMENTACAO-DE-SOFTWARE/LABORATORIO 05/dados/brutos/coleta.csv",
+  "sha256_csv": "795d71ddc71b5c7118549016890f9ccb6e9e388d0b344be07f2d00858ee98ae1",
+  "inicio_filtro_inclusivo_utc": null,
+  "fim_filtro_exclusivo_utc": "2026-12-03T00:00:00Z",
+  "inicio_observado_utc": "2026-11-19T19:38:13.180000Z",
+  "fim_observado_utc": "2026-12-02T22:17:08.110000Z",
+  "diagnostico_entrada": {
+    "linhas_brutas": 812,
+    "duplicatas_excluidas": 0,
+    "pares_duplicados_com_valores_divergentes": 0,
+    "linhas_apos_deduplicacao": 812,
+    "endpoints_desconhecidos": [],
+    "medicoes_endpoints_desconhecidos": 0,
+    "latencias_ausentes_ou_invalidas": 0,
+    "status_ausentes_ou_invalidos": 0
+  },
+  "linhas_fora_filtro_temporal": 0,
+  "consultas_auxiliares_excluidas": 116,
+  "medicoes_desconhecidas_excluidas": 0,
+  "medicoes_servicos_antes_selecao_horaria": 696,
+  "repeticoes_endpoint_hora_excluidas": 12,
+  "medicoes_analisadas": 684,
+  "endpoints_planejados": [
+    "GetServerInfo",
+    "GetNumberOfCurrentPlayers_730",
+    "GetNumberOfCurrentPlayers_570",
+    "GetNumberOfCurrentPlayers_578080",
+    "PaginaLoja",
+    "appdetails"
+  ],
+  "sha256_configuracao": "06b993a7a21aa2eef7058cf97bc70d1a06c71858fd891f80b2b057c0a17cc6d7",
+  "selecao_horaria": "Primeira tentativa por endpoint e hora de calendário UTC, independente do resultado.",
+  "metodo": "sensibilidade_sprint3_v1",
+  "gerado_em_utc": "2026-12-03T18:01:25.562372+00:00",
+  "status_inferencia": "exploratorio; independência entre dias não estabelecida",
+  "cenarios": [
+    "completo",
+    "sem_outliers",
+    "tercas_utc",
+    "tercas_pacifico"
+  ],
+  "criterio_outliers": "Tukey 1,5 IQR sobre latências analisáveis do recorte completo por endpoint; n>=4",
+  "tratamento_outliers": "Somente latencia_analisavel=False em sem_outliers; tentativas/H3 preservadas",
+  "tercas_utc": "Dia de semana UTC igual a terça-feira",
+  "tercas_pacifico": "Dia de semana em America/Los_Angeles igual a terça-feira; inclui a janela candidata que cruza meia-noite UTC",
+  "bootstrap": {
+    "blocos": "dias completos observados, reamostrados com reposição; UTC exceto terças do Pacífico, agrupadas por dia America/Los_Angeles",
+    "n_resamples": 10000,
+    "semente": 42,
+    "confianca": 0.95,
+    "metodo": "percentil",
+    "limites": "Mínimo 3 blocos; proporção de réplicas válidas e inválidas explícita; IC individual sem ajuste simultâneo"
+  },
+  "multiplicidade": "Holm dentro da família primária H1-H3 e família secundária em cada cenário; não há seleção de cenário confirmatório",
+  "versoes": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1"
+  },
+  "sha256_codigo": {
+    "robustez.py": "986c90a4da8e4f632d7f20121a37f83c459963f9897a8bfe8e33d93623e6e4af",
+    "bootstrap_blocos.py": "195475bcf89360fc76277a9014a1386eeb0657d4b32324ab05994c082132e22d",
+    "analise.py": "236fd78a6fbf8016ded890b2a66a9b6e99e10fc7213b35e66cfe8443ca574dfe",
+    "estatistica.py": "a230a7f0e3e7e15e7436a8447f4903b66f354b37b813c81df23cb170e0f3125f",
+    "piloto.py": "297cb9668ed828cb2bb9aa26ee62a37db9a08f44c14e0b5ea52764a49093225d"
+  },
+  "pipeline": "sprint3_tabelas_rascunho_v1",
+  "proveniencia": {
+    "tag": "dados-v1.0",
+    "tag_local_disponivel": true,
+    "commit_tag": "aef89bb07f795040798f30eea124155404b0b74e",
+    "sha256_csv_tag": "795d71ddc71b5c7118549016890f9ccb6e9e388d0b344be07f2d00858ee98ae1",
+    "csv_fonte_corresponde_tag": true
+  },
+  "fonte_congelada_verificada": true,
+  "tipo_documento": "rascunho",
+  "analise": "exploratoria_observacional",
+  "sha256_gerador": "87731d45c207476f764c1330747c3a94be899aafebb834cdede378991ab8a2fc",
+  "sha256_codigo_figuras": "18702af3825fbfb169057733fe57d7ab56bb0765f7eba57c47105876cce30c14",
+  "versoes_geracao": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "sha256_documentacao": {
+    "categorias_revisadas.md": "5384f92fd41c089ce9054163b44a3eba20946c85a31f2c96c7d185d72a64657f",
+    "conceitos_disciplina.md": "6a2ab337316920e53dea795de8ed2a4cdffe0020ec62d26965c032036b6eb065",
+    "metodo_robustez_sprint3.md": "c09e322c85fe3ff2d2e7d533fed1ef944fad158e76f0d199a325bfdefe502048"
+  },
+  "sha256_contexto": {
+    "dados/downdetector_manual.csv": "7c82a73cc0161cff1b9bf61941ab94b93872894deb4e0bf9c8ee8b4e8a9d6c52",
+    "docs/proposta.md": "181d266a3eb803dd4f34eb129cfe777ef435e18001ee1159ae5f2505e80f5ef1",
+    "docs/impacto.md": "cd3c81fc20888b880288567c9593e65ff9bb3d2c3ec95bd7f19fce571c2ff6b9",
+    "impacto/resultados/metadados.json": "4dbebd633602f4ef0ab1ee09230369c44c51fb651824caf9459fab4b5cdfd919"
+  },
+  "artefatos": {
+    "robustez_hipoteses": {
+      "caminho": "robustez/hipoteses.csv",
+      "sha256": "72e8657f61592e342e80ba917a995bf1b7b4eda670966499bf4812f8e03cb7ed"
+    },
+    "robustez_intervalos": {
+      "caminho": "robustez/intervalos.csv",
+      "sha256": "4eab8be94b2dbc0b9b011cb951bb8f94d801730b090fb0c5478782079df09b3b"
+    },
+    "robustez_outliers": {
+      "caminho": "robustez/outliers.csv",
+      "sha256": "42ee72f059a70efb21f98e3a1bfe9d5e3a4ed9948ff288c2ab852708d5356f91"
+    },
+    "robustez_dados": {
+      "caminho": "robustez/dados.csv",
+      "sha256": "657f85dc53bcd8644bf7bb4c513f1b0dc7ec3aa5f8cb7f66e412c0f8a046ad22"
+    },
+    "robustez_metadados": {
+      "caminho": "robustez/metadados.json",
+      "sha256": "ecc14411f93488ff8a0a2560ef7de89c0cb2d87845e53ad08163f8fc9e4746c7"
+    },
+    "tabela_descritiva_endpoint": {
+      "caminho": "tabelas/descritiva_endpoint.csv",
+      "sha256": "77137a5fee0c4ff6027220dbd01aa01cb123d10ba70cab6abb5fd31163df6bc1"
+    },
+    "tabela_md_descritiva_endpoint": {
+      "caminho": "tabelas/descritiva_endpoint.md",
+      "sha256": "7a4045245262b7ef11923c6e481e7b50a56ba7d58ad583407befa367160dd555"
+    },
+    "tabela_descritiva_periodo": {
+      "caminho": "tabelas/descritiva_periodo.csv",
+      "sha256": "1ffd4ae8dccf357f5c9fcb68c4c1ca299be6cd0d6f1ed87402f40089ac079554"
+    },
+    "tabela_md_descritiva_periodo": {
+      "caminho": "tabelas/descritiva_periodo.md",
+      "sha256": "383aa413e0418ea9f48111e31c73994c4b28903184e0835ef1e2e6c5c0fbf207"
+    },
+    "tabela_descritiva_dia_semana": {
+      "caminho": "tabelas/descritiva_dia_semana.csv",
+      "sha256": "836ee6c540dc4e2083b98347a3b36156b444ebec5bee6fde4bed44cd9fec5bad"
+    },
+    "tabela_md_descritiva_dia_semana": {
+      "caminho": "tabelas/descritiva_dia_semana.md",
+      "sha256": "be9b8a8ac699f6e9b138342f68618e705ffde1ccc4695ca96f8b0f0bf8562ea8"
+    },
+    "tabela_normalidade": {
+      "caminho": "tabelas/normalidade.csv",
+      "sha256": "2d8c884f7b1066557c4abbfb12891f32efd51aa80dde1c8a7953afb025686c8c"
+    },
+    "tabela_md_normalidade": {
+      "caminho": "tabelas/normalidade.md",
+      "sha256": "545cd9a642876ad8d97731ba2c76527092e1a556fdbcae9eceaa4edefe2abb4e"
+    },
+    "tabela_diagnostico_temporal": {
+      "caminho": "tabelas/diagnostico_temporal.csv",
+      "sha256": "4bf3536af9bffc9c5f274bef094e612cee35636240f4ba9efa8c2c2f81e5d3f9"
+    },
+    "tabela_md_diagnostico_temporal": {
+      "caminho": "tabelas/diagnostico_temporal.md",
+      "sha256": "9459b582b39d41587b3665e3ed6b9e797a6f30cdc906337d72ff19f52f2eac3f"
+    },
+    "tabela_hipoteses_completo": {
+      "caminho": "tabelas/hipoteses_completo.csv",
+      "sha256": "16ca7a3134a73a240a6f0a9c550346867e5f8fb4aa36a2be16eb39ae5443a448"
+    },
+    "tabela_md_hipoteses_completo": {
+      "caminho": "tabelas/hipoteses_completo.md",
+      "sha256": "aaf1ee301bfa0c666ffdaf90a4c44f8c67c7ee52d7c3c3d5a062be135e80be4e"
+    },
+    "tabela_intervalos_completo": {
+      "caminho": "tabelas/intervalos_completo.csv",
+      "sha256": "c0b55cfd5cc872df37e076a7b899e82ac4d538034f3fb89307f4a72c78501a9d"
+    },
+    "tabela_md_intervalos_completo": {
+      "caminho": "tabelas/intervalos_completo.md",
+      "sha256": "790b3b9853b6c86109c97bf6cd41ede13e118e5b25c662f6c2a94901320fb5ed"
+    },
+    "tabela_sensibilidade_hipoteses": {
+      "caminho": "tabelas/sensibilidade_hipoteses.csv",
+      "sha256": "60f9da1194b42e317a58b2861bbfe7f296b26bf650bab9b91e65b5ea9360fc95"
+    },
+    "tabela_md_sensibilidade_hipoteses": {
+      "caminho": "tabelas/sensibilidade_hipoteses.md",
+      "sha256": "5b5905b8db6dd1aa41a6aa8791c5c5711e60f4b51497d555f12a5c75f8263510"
+    },
+    "indice_tabelas": {
+      "caminho": "tabelas/README.md",
+      "sha256": "5172e21580e8a660a7636483e6247dcb7cd7d3cd8fe372fb12badcb7cf997cb8"
+    },
+    "latencia_hora": {
+      "caminho": "figuras/latencia_por_hora.png",
+      "sha256": "2850cc29a63f9d56450fdf77c2064cab9a6647fa12504c62754315caab862fa4"
+    },
+    "boxplot_periodo": {
+      "caminho": "figuras/boxplot_pico_fora.png",
+      "sha256": "c993a1daf62a7e4fbf939d40231d3e508734a72e25c0a44de71ee369e8bd1fb8"
+    },
+    "dispersao_usuarios": {
+      "caminho": "figuras/dispersao_usuarios_latencia.png",
+      "sha256": "ca34436fbe5d8696fd496c7be3e14e20e9beb336cd9a664b92dcf229701312d8"
+    },
+    "ic_efeitos": {
+      "caminho": "figuras/ic_efeitos.png",
+      "sha256": "0674adbcdc7435572128ce54abd4b0ab8add297f1a0d663ed296a4221e6dc612"
+    },
+    "documento": {
+      "caminho": "../../docs/relatorio_rascunho.md",
+      "sha256": "d9e99548cb4993768cc3b8bac1258c3ae7ba7292b5253c88db5095bb30db9188"
+    }
+  }
+}

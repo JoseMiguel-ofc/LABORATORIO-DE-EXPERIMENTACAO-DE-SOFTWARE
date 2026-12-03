@@ -1,0 +1,14 @@
+| endpoint | periodo | medicoes | tentativas_classificaveis | tentativas_nao_classificaveis | sucessos | falhas | sucesso_observado_pct | n_latencias | media_ms | dp_ms | min_ms | p25_ms | mediana_ms | p75_ms | iqr_ms | p95_ms | max_ms | usuarios_online_ausentes | n_pares_usuarios_latencia | medicoes_janela_manutencao |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GetServerInfo | pico | 38 | 38 | 0 | 38 | 0 | 100 | 38 | 238.6 | 67.66 | 108.6 | 194.2 | 237.7 | 277.5 | 83.33 | 356.6 | 388.1 | 0 | 38 | 0 |
+| GetServerInfo | fora_do_pico | 76 | 76 | 0 | 76 | 0 | 100 | 76 | 195.6 | 87.04 | 50.8 | 132.5 | 171.4 | 240.1 | 107.6 | 362.4 | 488.3 | 1 | 75 | 3 |
+| GetNumberOfCurrentPlayers_730 | pico | 38 | 38 | 0 | 38 | 0 | 100 | 38 | 133.5 | 65.61 | 22.2 | 88.88 | 133.6 | 177.6 | 88.68 | 263.4 | 281.4 | 0 | 38 | 0 |
+| GetNumberOfCurrentPlayers_730 | fora_do_pico | 76 | 76 | 0 | 76 | 0 | 100 | 76 | 104.9 | 76.19 | 23.7 | 49.38 | 86.5 | 137.2 | 87.83 | 288.2 | 345.9 | 1 | 75 | 3 |
+| GetNumberOfCurrentPlayers_570 | pico | 38 | 38 | 0 | 38 | 0 | 100 | 38 | 135.5 | 85.58 | 21.1 | 85.68 | 124.2 | 169.3 | 83.6 | 310.5 | 434.5 | 0 | 38 | 0 |
+| GetNumberOfCurrentPlayers_570 | fora_do_pico | 76 | 76 | 0 | 76 | 0 | 100 | 76 | 108.6 | 74.94 | 28.6 | 50.98 | 82.45 | 146.7 | 95.7 | 260.2 | 383.1 | 1 | 75 | 3 |
+| GetNumberOfCurrentPlayers_578080 | pico | 38 | 38 | 0 | 38 | 0 | 100 | 38 | 125.6 | 66.74 | 31.2 | 87.5 | 117.8 | 148.9 | 61.38 | 257.4 | 294.9 | 0 | 38 | 0 |
+| GetNumberOfCurrentPlayers_578080 | fora_do_pico | 76 | 76 | 0 | 76 | 0 | 100 | 76 | 105.3 | 61.18 | 28.9 | 58.7 | 93.15 | 128.1 | 69.4 | 228.1 | 269 | 1 | 75 | 3 |
+| PaginaLoja | pico | 38 | 38 | 0 | 38 | 0 | 100 | 38 | 309.4 | 74.12 | 205.7 | 260.8 | 295.6 | 339.7 | 78.93 | 489.9 | 554.5 | 0 | 38 | 0 |
+| PaginaLoja | fora_do_pico | 76 | 76 | 0 | 76 | 0 | 100 | 76 | 300.8 | 263.5 | 160.5 | 205.9 | 245.5 | 305.1 | 99.2 | 506.5 | 2426 | 1 | 75 | 3 |
+| appdetails | pico | 38 | 38 | 0 | 38 | 0 | 100 | 38 | 197.8 | 80.46 | 75.7 | 147.9 | 184.9 | 216.5 | 68.53 | 335.1 | 488 | 0 | 38 | 0 |
+| appdetails | fora_do_pico | 76 | 76 | 0 | 76 | 0 | 100 | 76 | 164.4 | 73.49 | 42.4 | 116.1 | 146.8 | 201.2 | 85.12 | 317.3 | 427 | 1 | 75 | 3 |

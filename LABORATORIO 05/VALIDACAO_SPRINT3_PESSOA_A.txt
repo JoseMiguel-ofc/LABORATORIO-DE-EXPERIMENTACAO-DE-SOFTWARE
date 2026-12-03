@@ -1,0 +1,81 @@
+LAB05 - Sprint 3 - Pessoa A (Método e Análise)
+Validação local: 03/12/2026 (America/Sao_Paulo)
+
+ENTREGAS
+- analise/robustez.py: quatro cenários de sensibilidade por endpoint.
+- analise/bootstrap_blocos.py: ICs percentis por dias inteiros para diferença
+  de medianas, delta de Cliff e coeficiente de Spearman.
+- analise/gerar_tabelas.py: geração automática de tabelas, figuras e documento.
+- docs/categorias_revisadas.md: sete categorias revistas e justificadas.
+- docs/conceitos_disciplina.md: GQM, escalas, validade, SLI/SLO e Goodhart.
+- docs/metodo_robustez_sprint3.md: método e limitações da reamostragem.
+- docs/relatorio_rascunho.md: rascunho com resultados, conclusões e limitações.
+- resultados/sprint3/: tabelas CSV/Markdown, quatro figuras, resultados e hashes.
+
+COMANDOS EXECUTADOS NA PASTA LABORATORIO 05
+.venv/bin/python -m analise.gerar_tabelas
+Resultado: pacote e rascunho gerados, com corte exclusivo em
+2026-12-03T00:00:00Z, 10.000 reamostragens por configuração e semente 42.
+
+.venv/bin/python -m pytest -q
+Resultado: 228 passed in 11.87s, sem testes pulados.
+Inclui estatística, bootstrap comparado à expansão explícita de dias, pares,
+empates, fusos, poucos blocos, H3 preservada sem outliers, hashes, reprodução,
+geração do documento e teste do dashboard existente.
+
+.venv/bin/python -m compileall -q analise coleta scripts impacto dashboard
+Resultado: sem erros de sintaxe.
+
+git diff --check
+Resultado: sem erros de whitespace.
+
+PROVENIÊNCIA E DADOS
+- O CSV bruto permaneceu idêntico ao HEAD e ao conteúdo de dados-v1.0.
+- Tag local verificada; commit alvo: aef89bb07f795040798f30eea124155404b0b74e.
+- SHA256: 795d71ddc71b5c7118549016890f9ccb6e9e388d0b344be07f2d00858ee98ae1.
+- Fonte: 812 linhas, 116 consultas auxiliares e 696 medições de serviços.
+- Preparação: 12 repetições endpoint/hora excluídas; 684 medições selecionadas,
+  114 por serviço, em 14 dias UTC. No primário: 38 no pico e 76 fora.
+- H2 tem 113 pares válidos por serviço, devido à ausência da contagem de usuários
+  em uma rodada. Não foram imputados valores.
+- H3 tem três tentativas na janela e 111 fora por serviço; nenhuma falha.
+
+ROBUSTEZ E INTERVALOS
+- Cenários: completo, sem_outliers, tercas_utc e tercas_pacifico.
+- 72 linhas de hipóteses e 72 linhas de estimativas/intervalos.
+- Completo e sem_outliers: 14 dias por endpoint; 10.000 réplicas válidas nas
+  medidas do recorte atual. ICs pontuais exploratórios de 95%.
+- Terças UTC e Pacífico: dois blocos em cada recorte. Os 36 ICs dessas terças
+  permanecem ausentes por dados insuficientes; nenhuma réplica foi executada
+  para simular precisão inexistente.
+- Terças do Pacífico usam dias America/Los_Angeles, preservando a mesma terça
+  através da meia-noite UTC. Demais cenários usam dias UTC.
+- Outliers de Tukey alteram somente latencia_analisavel; tentativas e H3 são
+  preservadas. Famílias de Holm de 3/15 hipóteses permanecem por cenário.
+- GetServerInfo completo: diferença de medianas 66,25 ms, IC [17,3;123,3];
+  Cliff 0,360457, IC [0,104923;0,570323]; Spearman 0,170783,
+  IC [-0,079858;0,352723].
+- H2 do primário é sensível à exclusão de um extremo no teste IID ajustado;
+  o IC por dias no cenário sem extremos ainda inclui zero. Isso foi explicitado
+  no rascunho, junto da inversão dos sinais no pequeno recorte do Pacífico.
+
+ARTEFATOS
+As quatro figuras foram conferidas visualmente. Os hashes da fonte, código,
+documentação e artefatos foram conferidos; links locais do documento resolvem.
+Os testes demonstram reexecução determinística dos números e regeneração das
+tabelas a partir da fonte, sem consumir um resultado anterior como evidência.
+
+LIMITES E REVISÃO FINAL
+Bootstrap por dias não demonstra independência entre dias nem remove tendência,
+lacunas ou mudança de agendamento. ICs não são simultâneos nem inversões dos
+testes IID ajustados. H3 sem eventos não demonstra equivalência ou uptime100%.
+Os registros manuais do Downdetector não comprovam ausência de incidentes em
+todo o período. A revisão final da dupla deve conferir autoria/formato e a
+apresentação, mantendo os resultados exploratórios e as premissas explícitas.
+Os ICs salvos no impacto da Pessoa B usam 5.000 réplicas e semente 2026, enquanto
+este pacote usa 10.000 e 42; diferenças pequenas de percentis são esperadas.
+
+CI
+O workflow lab05-analise foi preparado para verificar a geração da Sprint 3
+em pasta temporária, sem sobrescrever o documento da entrega. A execução remota
+depende do envio das alterações e não foi declarada como realizada.

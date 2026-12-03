@@ -28,6 +28,9 @@ conforme o número de usuários online e a janela de manutenção semanal?
 | `analise/analise.py` | Descrição, normalidade, H1–H3 e relatório da Sprint 2 | A |
 | `analise/estatistica.py` | Mann–Whitney, Cliff, Spearman, Fisher, Shapiro e Holm | A |
 | `analise/graficos_s2.py` | Figuras por hora, período e usuários | A |
+| `analise/bootstrap_blocos.py` | ICs por reamostragem de dias inteiros | A |
+| `analise/robustez.py` | Sensibilidade a outliers e recortes de terça-feira | A |
+| `analise/gerar_tabelas.py` | Tabelas, figuras e rascunho gerados em um comando | A |
 | `resultados/` | Relatórios parciais reais e planejamento sintético identificado | A |
 | `docs/` | Proposta (A) e ética (B) | A e B |
 | `tests/` | Testes do coletor e das análises, sem rede | A e B |
@@ -343,3 +346,99 @@ Roteiro de slides e perguntas prováveis em
 ```bash
 .venv/bin/python -m pytest -q tests/test_impacto_dashboard.py
 ```
+
+## Sprint 3 — Pessoa A
+
+A entrega inclui a revisão das [sete categorias](docs/categorias_revisadas.md),
+os [conceitos da disciplina](docs/conceitos_disciplina.md), o
+[método de robustez](docs/metodo_robustez_sprint3.md) e o
+[rascunho do documento final](docs/relatorio_rascunho.md), com conclusões,
+limitações, tabelas e figuras da mesma execução.
+
+### Reproduzir a entrega inteira
+
+Na pasta `LABORATORIO 05`, com o ambiente instalado:
+
+```bash
+.venv/bin/python -m analise.gerar_tabelas
+```
+
+No Windows, use `.venv\Scripts\python -m analise.gerar_tabelas`.
+O comando lê o CSV bruto, aplica o corte exclusivo **03/12/2026 00:00 UTC**,
+executa as sensibilidades e gera:
+
+- `resultados/sprint3/robustez/`: hipóteses, intervalos, outliers, dados e manifesto.
+- `resultados/sprint3/tabelas/`: tabelas em CSV e Markdown com índice.
+- `resultados/sprint3/figuras/`: os três gráficos descritivos e uma figura de ICs.
+- `docs/relatorio_rascunho.md`: rascunho gerado com números e links atualizados.
+- `resultados/sprint3/metadados.json`: filtros, versões, hashes e verificação da
+  correspondência do CSV com a tag local `dados-v1.0`, quando disponível.
+
+O CSV atual corresponde à tag, mas o código confere esse vínculo a cada execução;
+uma tag ausente ou divergente não é declarada como congelamento verificado.
+O pacote usa as definições de preparação da Sprint 2 e calcula tudo novamente,
+sem depender de números salvos em resultados antigos. O bruto é preservado.
+
+### Bootstrap e sensibilidades
+
+São usados **10.000 sorteios de dias inteiros**, semente 42, com ICs percentis
+de 95% para diferença das medianas, delta de Cliff e Spearman. O método preserva
+pares usuários/latência, períodos e lacunas dentro do dia. É um bootstrap de
+clusters, condicionado à cobertura e às premissas entre dias, e não garante
+independência ou validade causal.
+
+Todos os endpoints são analisados em quatro cenários: completo, sem extremos
+de Tukey (1,5 IQR por serviço), somente terças UTC e somente terças no Pacífico.
+Os outliers são retirados apenas da contribuição para latência; as tentativas
+e os denominadores de H3 são preservados. Não se escolhe o cenário com menor p.
+Os testes de referência IID e Holm continuam exploratórios; os ICs são
+pontuais, não simultâneos e não são inversões desses testes.
+
+Os dias são UTC, exceto nas terças do Pacífico, agrupadas em
+`America/Los_Angeles` para não dividir uma mesma terça à meia-noite UTC.
+Com menos de três dias contribuintes ou menos de 90% de réplicas válidas,
+o IC é omitido. Réplicas válidas, inválidas, não executadas e intervalos
+degenerados ficam explícitos. Os dois recortes de terça têm apenas dois blocos
+no dataset atual e, por isso, não recebem IC artificial.
+
+H3 agora tem três tentativas na janela candidata e nenhuma falha. Fisher retorna
+p=1, com OR indefinida: isso não comprova disponibilidade contínua nem ausência
+de efeito de manutenção. As conclusões discutem também lacunas, mudança de
+agendamento e o alcance limitado dos registros manuais do Downdetector.
+
+Para gerar somente as análises de robustez:
+
+```bash
+.venv/bin/python -m analise.robustez
+```
+
+Isso grava `resultados/robustez/`. `--inicio`, `--fim`, `--n-resamples`,
+`--semente` e `--saida` permitem reproduzir outros recortes/configurações.
+O pacote A usa 10.000 réplicas e semente 42; os ICs de impacto salvos pela Pessoa B
+usam 5.000 e semente 2026. Pequenas diferenças de percentis são esperadas; a
+dupla deve conservar as configurações explícitas ao revisar a apresentação.
+
+Para um diagnóstico rápido em pasta separada:
+
+```bash
+.venv/bin/python -m analise.gerar_tabelas --n-resamples 200 --saida resultados/diagnostico_s3
+```
+
+Com outra pasta de saída, o documento é salvo nela, preservando o rascunho
+oficial em `docs/`. Também é possível escolher `--documento` explicitamente.
+O resultado reduzido serve para verificar execução, não substitui a configuração
+de 10.000 réplicas da entrega. Alterações manuais no rascunho gerado serão
+substituídas na próxima execução; ajustes do texto devem ser feitos no gerador
+ou nos documentos que ele incorpora.
+
+### Verificação
+
+```bash
+.venv/bin/python -m pytest -q
+.venv/bin/python -m compileall -q analise coleta scripts impacto dashboard
+```
+
+Os testes incluem comparação do bootstrap ponderado com expansão explícita dos
+dias, preservação de pares/empates, fusos de terça, H3 inalterada ao excluir
+extremos, poucos blocos, hashes, reprodução e vínculo das tabelas com o rascunho.
+O registro local está em [VALIDACAO_SPRINT3_PESSOA_A.txt](VALIDACAO_SPRINT3_PESSOA_A.txt).

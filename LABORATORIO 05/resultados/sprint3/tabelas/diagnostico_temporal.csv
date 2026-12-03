@@ -1,0 +1,7 @@
+endpoint,horas_com_medicao,horas_calendario_entre_primeira_e_ultima,cobertura_calendario_observado_pct,pares_consecutivos_validos_1h,correlacao_descritiva_lag1h,status_inferencia
+GetServerInfo,114,316,36.075949367088604,81,0.3709863736584619,exploratoria; independência não estabelecida
+GetNumberOfCurrentPlayers_730,114,316,36.075949367088604,81,0.5666619393406307,exploratoria; independência não estabelecida
+GetNumberOfCurrentPlayers_570,114,316,36.075949367088604,81,0.6945439551672551,exploratoria; independência não estabelecida
+GetNumberOfCurrentPlayers_578080,114,316,36.075949367088604,81,0.5236973659145059,exploratoria; independência não estabelecida
+PaginaLoja,114,316,36.075949367088604,81,-0.005452611105780298,exploratoria; independência não estabelecida
+appdetails,114,316,36.075949367088604,81,0.26625953875396435,exploratoria; independência não estabelecida

@@ -1,0 +1,75 @@
+{
+  "entrada": "/Users/eddiechristian/Desktop/LABORATORIO-DE-EXPERIMENTACAO-DE-SOFTWARE/LABORATORIO 05/dados/brutos/coleta.csv",
+  "sha256_csv": "795d71ddc71b5c7118549016890f9ccb6e9e388d0b344be07f2d00858ee98ae1",
+  "inicio_filtro_inclusivo_utc": null,
+  "fim_filtro_exclusivo_utc": "2026-12-03T00:00:00Z",
+  "inicio_observado_utc": "2026-11-19T19:38:13.180000Z",
+  "fim_observado_utc": "2026-12-02T22:17:08.110000Z",
+  "diagnostico_entrada": {
+    "linhas_brutas": 812,
+    "duplicatas_excluidas": 0,
+    "pares_duplicados_com_valores_divergentes": 0,
+    "linhas_apos_deduplicacao": 812,
+    "endpoints_desconhecidos": [],
+    "medicoes_endpoints_desconhecidos": 0,
+    "latencias_ausentes_ou_invalidas": 0,
+    "status_ausentes_ou_invalidos": 0
+  },
+  "linhas_fora_filtro_temporal": 0,
+  "consultas_auxiliares_excluidas": 116,
+  "medicoes_desconhecidas_excluidas": 0,
+  "medicoes_servicos_antes_selecao_horaria": 696,
+  "repeticoes_endpoint_hora_excluidas": 12,
+  "medicoes_analisadas": 684,
+  "endpoints_planejados": [
+    "GetServerInfo",
+    "GetNumberOfCurrentPlayers_730",
+    "GetNumberOfCurrentPlayers_570",
+    "GetNumberOfCurrentPlayers_578080",
+    "PaginaLoja",
+    "appdetails"
+  ],
+  "sha256_configuracao": "06b993a7a21aa2eef7058cf97bc70d1a06c71858fd891f80b2b057c0a17cc6d7",
+  "selecao_horaria": "Primeira tentativa por endpoint e hora de calendário UTC, independente do resultado.",
+  "metodo": "sensibilidade_sprint3_v1",
+  "gerado_em_utc": "2026-12-03T18:01:24.000020+00:00",
+  "status_inferencia": "exploratorio; independência entre dias não estabelecida",
+  "cenarios": [
+    "completo",
+    "sem_outliers",
+    "tercas_utc",
+    "tercas_pacifico"
+  ],
+  "criterio_outliers": "Tukey 1,5 IQR sobre latências analisáveis do recorte completo por endpoint; n>=4",
+  "tratamento_outliers": "Somente latencia_analisavel=False em sem_outliers; tentativas/H3 preservadas",
+  "tercas_utc": "Dia de semana UTC igual a terça-feira",
+  "tercas_pacifico": "Dia de semana em America/Los_Angeles igual a terça-feira; inclui a janela candidata que cruza meia-noite UTC",
+  "bootstrap": {
+    "blocos": "dias completos observados, reamostrados com reposição; UTC exceto terças do Pacífico, agrupadas por dia America/Los_Angeles",
+    "n_resamples": 10000,
+    "semente": 42,
+    "confianca": 0.95,
+    "metodo": "percentil",
+    "limites": "Mínimo 3 blocos; proporção de réplicas válidas e inválidas explícita; IC individual sem ajuste simultâneo"
+  },
+  "multiplicidade": "Holm dentro da família primária H1-H3 e família secundária em cada cenário; não há seleção de cenário confirmatório",
+  "versoes": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1"
+  },
+  "sha256_codigo": {
+    "robustez.py": "986c90a4da8e4f632d7f20121a37f83c459963f9897a8bfe8e33d93623e6e4af",
+    "bootstrap_blocos.py": "195475bcf89360fc76277a9014a1386eeb0657d4b32324ab05994c082132e22d",
+    "analise.py": "236fd78a6fbf8016ded890b2a66a9b6e99e10fc7213b35e66cfe8443ca574dfe",
+    "estatistica.py": "a230a7f0e3e7e15e7436a8447f4903b66f354b37b813c81df23cb170e0f3125f",
+    "piloto.py": "297cb9668ed828cb2bb9aa26ee62a37db9a08f44c14e0b5ea52764a49093225d"
+  },
+  "sha256_artefatos": {
+    "hipoteses.csv": "72e8657f61592e342e80ba917a995bf1b7b4eda670966499bf4812f8e03cb7ed",
+    "intervalos.csv": "4eab8be94b2dbc0b9b011cb951bb8f94d801730b090fb0c5478782079df09b3b",
+    "outliers.csv": "42ee72f059a70efb21f98e3a1bfe9d5e3a4ed9948ff288c2ab852708d5356f91",
+    "dados.csv": "657f85dc53bcd8644bf7bb4c513f1b0dc7ec3aa5f8cb7f66e412c0f8a046ad22"
+  }
+}
